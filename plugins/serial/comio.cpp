@@ -19,6 +19,9 @@
  *
  *
  * $Log$
+ * Revision 1.19  2026/04/10 08:25:00  mpeja
+ * Changes for specific Sonel Devices
+ *
  * Revision 1.18  2011/07/27 17:08:33  vfrolov
  * Implemented serial port share mode
  *
@@ -349,8 +352,8 @@ BOOL ComIo::Open(const ComParams &comParams)
   if (comParams.InDsr() >= 0)
     dcb.fDsrSensitivity = comParams.InDsr();
 
-  dcb.fRtsControl = RTS_CONTROL_HANDSHAKE;
-  dcb.fDtrControl = DTR_CONTROL_ENABLE;
+  dcb.fRtsControl = RTS_CONTROL_ENABLE;
+  dcb.fDtrControl = DTR_CONTROL_DISABLE;
 
   dcb.fParity = FALSE;
   dcb.fNull = FALSE;
@@ -363,6 +366,16 @@ BOOL ComIo::Open(const ComParams &comParams)
       !GetChars(handle, serialChars) ||
       !GetHandFlow(handle, serialHandFlow) ||
       !GetTimeouts(handle, timeouts))
+  {
+    Close();
+    return FALSE;
+  }
+
+  Sleep(1);
+
+  dcb.fRtsControl = RTS_CONTROL_DISABLE;
+
+  if (!mySetCommState(handle, &dcb))
   {
     Close();
     return FALSE;
