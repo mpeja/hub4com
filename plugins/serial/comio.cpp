@@ -20,7 +20,7 @@
  *
  * $Log$
  * Revision 1.19  2026/04/10 08:25:00  mpeja
- * Changes for specific Sonel Devices
+ * Changes for specific Devices
  *
  * Revision 1.18  2011/07/27 17:08:33  vfrolov
  * Implemented serial port share mode
